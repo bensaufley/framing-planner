@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "files": ["*.ts", "*.svelte", "*.js", "**/*.ts", "**/*.svelte", "**/*.js"],
+  "jsPlugins": ["eslint-plugin-svelte"],
+  "plugins": [
+    "eslint",
+    "import",
+    "node",
+    "promise",
+    "unicorn",
+    "typescript",
+    "jsdoc"
+  ],
+  "extends": ["svelte/recommended"],
+  "overrides": [
+    {
+      "files": ["**/*.spec.ts"],
+      "plugins": ["vitest"]
+    }
+  ]
+}

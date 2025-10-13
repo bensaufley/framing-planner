@@ -1,33 +1,40 @@
 {
   "name": "framing-planner",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
+    "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "test": "vitest"
+    "lint:es": "oxlint --type-aware",
+    "format:es": "npm-run-all --continue-on-error \"oxlint --fix --type-aware\" \"prettier --write\"",
+    "check:svelte": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "check": "npm-run-all --parallel --aggregate-output --continue-on-error check:svelte lint:es"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^6.1.0",
-    "@sveltejs/kit": "^2.43.2",
-    "@sveltejs/vite-plugin-svelte": "^6.2.0",
-    "@vitest/browser": "^3.2.4",
-    "playwright": "^1.55.1",
-    "svelte": "^5.39.5",
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@tsconfig/svelte": "^5.0.5",
+    "@types/node": "^24.6.0",
+    "@types/three": "^0.180.0",
+    "eslint-plugin-svelte": "^3.12.4",
+    "npm-run-all": "^4.1.5",
+    "oxlint": "^1.22.0",
+    "oxlint-tsgolint": "^0.2.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-svelte": "^3.4.0",
+    "svelte": "^5.39.6",
     "svelte-check": "^4.3.2",
-    "typescript": "^5.9.2",
-    "vite": "^7.1.7",
-    "vitest": "^3.2.4",
-    "vitest-browser-svelte": "^1.1.0"
+    "typescript": "~5.9.3",
+    "vite": "npm:rolldown-vite@7.1.14"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.1.14"
   },
   "dependencies": {
     "@threlte/core": "^8.0.0-next.41",
-    "@types/three": "^0.180.0",
+    "@threlte/extras": "^9.0.0-next.55",
+    "clsx": "^2.1.1",
     "three": "^0.180.0"
   }
 }
